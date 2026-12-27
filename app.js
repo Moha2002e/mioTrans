@@ -40,3 +40,28 @@ document.getElementById('devis').addEventListener('submit', function (event) {
       + '&body=' + encodeURIComponent(texte);
   }
 });
+
+
+// Animation d'entrée : un clic la passe, et elle ne se rejoue pas dans le même onglet
+const intro = document.getElementById('intro');
+intro.addEventListener('click', function () {
+  intro.remove();
+});
+sessionStorage.setItem('intro', 'vue');
+
+
+// Les blocs apparaissent quand on arrive dessus
+const observateur = new IntersectionObserver(function (entrees) {
+  for (const entree of entrees) {
+    if (entree.isIntersecting) {
+      entree.target.classList.add('visible');
+      entree.target.classList.remove('cache');
+      observateur.unobserve(entree.target);
+    }
+  }
+});
+
+for (const bloc of document.querySelectorAll('h2, article, #etapes li, .trajet, .fiche, form, address')) {
+  bloc.classList.add('cache');
+  observateur.observe(bloc);
+}
