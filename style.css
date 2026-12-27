@@ -109,3 +109,10 @@ footer b { color: white; }
 .carte text { fill: white; font-size: 20px; font-weight: 600; }
 @media (max-width: 800px) { .carte text { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .mobile { display: none; } }
+
+.piege { display: none; }
+#retour { font-weight: 800; }
+#retour:empty { display: none; }
+.flottant { position: fixed; right: 18px; bottom: 18px; z-index: 6; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #1faf54; box-shadow: 0 10px 24px rgb(0 0 0 / 25%); }
+.flottant svg { width: 32px; height: 32px; fill: none; stroke: white; stroke-width: 1.7; stroke-linejoin: round; }
+footer { padding-bottom: 96px; }

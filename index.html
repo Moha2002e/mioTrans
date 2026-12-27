@@ -143,6 +143,8 @@
     <form id="devis">
       <label><span data-es="Nombre o empresa">Nom ou société</span><input name="nom" required></label>
       <label><span data-es="Teléfono">Téléphone</span><input name="tel" type="tel" required></label>
+      <label class="large"><span data-es="Su correo">Votre e-mail</span><input name="email" type="email" autocomplete="email"></label>
+      <input class="piege" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label><span data-es="Carga (ciudad)">Chargement (ville)</span><input name="depart" required></label>
       <label><span data-es="Entrega (ciudad)">Livraison (ville)</span><input name="arrivee" required></label>
       <label class="large"><span data-es="Mercancía, peso, fecha">Marchandise, poids, date</span><textarea name="message" rows="4"></textarea></label>
@@ -150,6 +152,7 @@
         <button class="bouton" name="canal" value="email" data-es="Enviar por correo">Envoyer par e-mail</button>
         <button class="bouton vert" name="canal" value="whatsapp" data-es="Enviar por WhatsApp">Envoyer par WhatsApp</button>
       </p>
+      <p class="large" id="retour" role="status"></p>
     </form>
     <address>
       <h3 data-es="Llámenos">Appelez-nous</h3>
@@ -167,6 +170,10 @@
   <p data-es="Empresa de transporte – Tánger">Société de transport – Tanger</p>
   <p>ICE 003874112000090 · RC 171275 · IF 71744912</p>
 </footer>
+
+<a class="flottant" href="https://wa.me/212600513605" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9 8.5c-.5 3 3 6.5 6 6.3l.8-1.400-2.100-1-.9 1c-1.300-.5-2.300-1.500-2.800-2.800l1-.9-1-2.100z"/></svg>
+</a>
 
 <script src="app.js"></script>
 </body>

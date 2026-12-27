@@ -24,21 +24,65 @@ bouton.addEventListener('click', function () {
 changerLangue(localStorage.getItem('langue') === 'es' ? 'es' : 'fr');
 
 
-// Formulaire de devis : ouvre WhatsApp ou la messagerie avec le texte prérempli
-document.getElementById('devis').addEventListener('submit', function (event) {
+// Formulaire de devis
+const devis = document.getElementById('devis');
+const retour = document.getElementById('retour');
+
+const reponses = {
+  fr: {
+    envoi: 'Envoi en cours…',
+    ok: 'Merci, votre demande est envoyée.',
+    erreur: "L'envoi a échoué. Écrivez-nous à mitiotrans113@gmail.com ou par WhatsApp."
+  },
+  es: {
+    envoi: 'Enviando…',
+    ok: 'Gracias, su solicitud se ha enviado.',
+    erreur: 'El envío ha fallado. Escríbanos a mitiotrans113@gmail.com o por WhatsApp.'
+  }
+};
+
+devis.addEventListener('submit', async function (event) {
   event.preventDefault();
 
-  const champs = this.querySelectorAll('label');
-  const texte = Array.from(champs).map(function (label) {
+  const texte = Array.from(devis.querySelectorAll('label')).map(function (label) {
     return label.querySelector('span').textContent + ' : ' + label.querySelector('input, textarea').value.trim();
   }).join('\n');
 
   if (event.submitter && event.submitter.value === 'whatsapp') {
     window.open('https://wa.me/212600513605?text=' + encodeURIComponent(texte), '_blank', 'noopener');
-  } else {
-    window.location.href = 'mailto:mitiotrans113@gmail.com?subject=' + encodeURIComponent('Demande de devis')
-      + '&body=' + encodeURIComponent(texte);
+    return;
   }
+
+  const messages = reponses[document.documentElement.lang];
+  const donnees = Object.fromEntries(new FormData(devis));
+  donnees._subject = 'Demande de devis - ' + donnees.nom;
+  donnees._template = 'table';
+
+  // Ne pas envoyer deux fois pendant l'attente
+  const boutonEnvoyer = devis.querySelector('button[value="email"]');
+  boutonEnvoyer.disabled = true;
+  retour.textContent = messages.envoi;
+
+  try {
+    // FormSubmit transmet le formulaire à notre adresse e-mail
+    const reponse = await fetch('https://formsubmit.co/ajax/mitiotrans113@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(donnees)
+    });
+    const resultat = await reponse.json();
+
+    if (!reponse.ok || String(resultat.success) !== 'true') {
+      throw new Error(resultat.message);
+    }
+
+    devis.reset();
+    retour.textContent = messages.ok;
+  } catch (erreur) {
+    retour.textContent = messages.erreur;
+  }
+
+  boutonEnvoyer.disabled = false;
 });
 
 
