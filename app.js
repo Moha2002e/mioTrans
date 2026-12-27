@@ -115,7 +115,7 @@ const observateur = new IntersectionObserver(function (entrees) {
   }
 });
 
-for (const bloc of document.querySelectorAll('h2, article, #etapes li, .trajet, .fiche, form, address')) {
+for (const bloc of document.querySelectorAll('h2, article, #etapes li, .trajet, form, address')) {
   bloc.classList.add('cache');
   observateur.observe(bloc);
 }

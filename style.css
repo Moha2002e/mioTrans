@@ -98,10 +98,6 @@ footer b { color: white; }
   * { animation: none !important; transition: none !important; }
 }
 
-.fiche { max-width: 1100px; margin: 0 auto; }
-.fiche div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e8e5df; }
-.fiche dt { color: var(--doux); }
-.fiche dd { margin: 0; font-weight: 800; }
 
 .carte { display: block; width: 100%; max-width: 720px; margin: 0 auto; overflow: visible; }
 .trace { fill: none; stroke: var(--orange); stroke-width: 2; stroke-dasharray: 8 8; opacity: .55; animation: avancer 1s linear infinite; }
