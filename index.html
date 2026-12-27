@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MI TIO TRANS | Transport Maroc – Europe</title>
+  <meta name="description" content="MI TIO TRANS, société de transport à Tanger : import et export entre le Maroc et l'Europe en semi-remorques bâchées et frigorifiques.">
+  <link rel="icon" href="images/remorque-bachee.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#accueil" class="logo"><img src="images/logo.jpg" alt="MI TIO TRANS"></a>
+  <nav>
+    <a href="#services" data-es="Servicios">Services</a>
+    <a href="#remorques" data-es="Remolques">Remorques</a>
+    <a href="#destinations" data-es="Destinos">Destinations</a>
+    <a href="#contact" data-es="Contacto">Contact</a>
+  </nav>
+  <button type="button" id="langue" lang="es">Español</button>
+</header>
+
+<section id="accueil" class="hero">
+  <div>
+    <h1 data-es="Transporte por carretera entre Marruecos y Europa">Transport routier entre le Maroc et l’Europe</h1>
+    <p data-es="Desde Tánger, transportamos su mercancía tanto en importación como en exportación.">Basés à Tanger, nous acheminons vos marchandises à l’import comme à l’export.</p>
+    <p class="boutons">
+      <a class="bouton" href="#contact" data-es="Pedir presupuesto">Demander un devis</a>
+      <a class="bouton clair" href="https://wa.me/212600513605" target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+  </div>
+  <img src="images/remorque-bachee.svg" alt="">
+</section>
+
+<section id="services">
+  <h2 data-es="Nuestros servicios">Nos services</h2>
+  <div class="grille trois">
+    <article><h3 data-es="Exportación Marruecos → Europa">Export Maroc → Europe</h3><p data-es="Cargamos en las instalaciones del remitente en Marruecos y entregamos a su destinatario en Europa.">Chargement chez l’expéditeur au Maroc et livraison chez votre destinataire en Europe.</p></article>
+    <article><h3 data-es="Importación Europa → Marruecos">Import Europe → Maroc</h3><p data-es="Recogemos su mercancía en Europa y la llevamos hasta Marruecos.">Enlèvement de vos marchandises en Europe et acheminement jusqu’au Maroc.</p></article>
+    <article><h3 data-es="Paso por Algeciras">Passage par Algésiras</h3><p data-es="La ruta cruza el estrecho de Gibraltar, con un transitario en Algeciras para los trámites.">Le trajet passe par le détroit de Gibraltar, avec un transitaire à Algésiras pour les formalités.</p></article>
+  </div>
+</section>
+
+<section id="remorques" class="gris">
+  <h2 data-es="Nuestros remolques">Nos remorques</h2>
+  <div class="grille deux">
+    <article><img src="images/remorque-bachee.svg" alt=""><h3 data-es="Semirremolque de lona">Semi-remorque bâchée</h3><p data-es="Para mercancía general y paletizada.">Pour les marchandises générales et palettisées.</p></article>
+    <article><img src="images/remorque-frigo.svg" alt=""><h3 data-es="Semirremolque frigorífico">Semi-remorque frigorifique</h3><p data-es="Para mercancía a temperatura controlada.">Pour les marchandises à température contrôlée.</p></article>
+  </div>
+</section>
+
+<section id="destinations" class="bleu">
+  <h2 data-es="Nuestros destinos">Nos destinations</h2>
+  <p data-es="Desde Marruecos y hacia Marruecos:">Depuis le Maroc et vers le Maroc :</p>
+  <ul>
+    <li data-es="España">Espagne</li><li data-es="Francia">France</li><li data-es="Italia">Italie</li><li data-es="Bélgica">Belgique</li><li data-es="Países Bajos">Pays-Bas</li><li data-es="Luxemburgo">Luxembourg</li><li data-es="Alemania">Allemagne</li>
+  </ul>
+</section>
+
+<section id="etapes">
+  <h2 data-es="Cómo funciona">Comment ça marche</h2>
+  <ol class="grille trois">
+    <li><h3 data-es="Su solicitud">Votre demande</h3><p data-es="Indique el lugar de carga, el destino, la mercancía y el peso.">Indiquez le lieu de chargement, la destination, la marchandise et le poids.</p></li>
+    <li><h3 data-es="Nuestro presupuesto">Notre devis</h3><p data-es="Le respondemos con un precio y una fecha de carga.">Nous vous répondons avec un prix et une date de chargement.</p></li>
+    <li><h3 data-es="El transporte">Le transport</h3><p data-es="Cargamos, transportamos y entregamos con los documentos CMR.">Nous chargeons, transportons et livrons avec les documents CMR.</p></li>
+  </ol>
+</section>
+
+<section id="contact" class="gris">
+  <h2 data-es="Pedir presupuesto">Demander un devis</h2>
+  <div class="grille deux">
+    <form id="devis">
+      <label><span data-es="Nombre o empresa">Nom ou société</span><input name="nom" required></label>
+      <label><span data-es="Teléfono">Téléphone</span><input name="tel" type="tel" required></label>
+      <label><span data-es="Carga (ciudad)">Chargement (ville)</span><input name="depart" required></label>
+      <label><span data-es="Entrega (ciudad)">Livraison (ville)</span><input name="arrivee" required></label>
+      <label class="large"><span data-es="Mercancía, peso, fecha">Marchandise, poids, date</span><textarea name="message" rows="4"></textarea></label>
+      <p class="large boutons">
+        <button class="bouton" name="canal" value="email" data-es="Enviar por correo">Envoyer par e-mail</button>
+        <button class="bouton vert" name="canal" value="whatsapp" data-es="Enviar por WhatsApp">Envoyer par WhatsApp</button>
+      </p>
+    </form>
+    <address>
+      <h3 data-es="Llámenos">Appelez-nous</h3>
+      <p><a href="tel:+212600513605">+212 600 513 605</a><br><a href="tel:+212678360867">+212 678 360 867</a></p>
+      <h3 data-es="Correo">E-mail</h3>
+      <p><a href="mailto:mitiotrans113@gmail.com">mitiotrans113@gmail.com</a></p>
+      <h3 data-es="Dirección">Adresse</h3>
+      <p>Zone industrielle Gzenaya, Lot 580,<br>Bureau étg 1, Tanger, Maroc</p>
+    </address>
+  </div>
+</section>
+
+<footer>
+  <b>MI TIO TRANS</b>
+  <p data-es="Empresa de transporte – Tánger">Société de transport – Tanger</p>
+  <p>ICE 003874112000090 · RC 171275 · IF 71744912</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
