@@ -88,8 +88,18 @@ devis.addEventListener('submit', async function (event) {
 
 // Animation d'entrée : un clic la passe, et elle ne se rejoue pas dans le même onglet
 const intro = document.getElementById('intro');
+const video = document.querySelector('.hero-video');
+
 intro.addEventListener('click', function () {
   intro.remove();
+  video.currentTime = 0;
+});
+
+// La vidéo repart du début quand l'écran d'entrée se lève
+intro.addEventListener('animationend', function (event) {
+  if (event.animationName === 'lever') {
+    video.currentTime = 0;
+  }
 });
 sessionStorage.setItem('intro', 'vue');
 
