@@ -115,7 +115,51 @@ const observateur = new IntersectionObserver(function (entrees) {
   }
 });
 
-for (const bloc of document.querySelectorAll('h2, article, #etapes li, .trajet, form, address')) {
+for (const bloc of document.querySelectorAll('h2, article, #etapes li, .trajet, .carte, details, form, address')) {
   bloc.classList.add('cache');
+  // Les cartes d'une même rangée arrivent l'une après l'autre
+  const rang = Array.from(bloc.parentElement.children).indexOf(bloc);
+  bloc.style.transitionDelay = (bloc.matches('article, li, details') ? rang * 0.12 : 0) + 's';
+  bloc.addEventListener('transitionend', function () {
+    bloc.style.transitionDelay = '0s';
+  }, { once: true });
   observateur.observe(bloc);
+}
+
+
+// Barre de progression et bouton pour remonter
+const barre = document.getElementById('progression');
+const haut = document.querySelector('.haut');
+
+function suivreDefilement() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  barre.style.transform = 'scaleX(' + (total > 0 ? window.scrollY / total : 0) + ')';
+  haut.classList.toggle('montre', window.scrollY > 700);
+}
+
+window.addEventListener('scroll', suivreDefilement, { passive: true });
+suivreDefilement();
+
+
+// Les chiffres comptent jusqu'à leur valeur
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const attente = document.documentElement.classList.contains('vu') ? 0 : 2600;
+
+  for (const chiffre of document.querySelectorAll('[data-compteur]')) {
+    const fin = Number(chiffre.dataset.compteur);
+    const depart = fin > 1000 ? fin - 60 : 0;
+    chiffre.textContent = depart;
+
+    setTimeout(function () {
+      const debut = performance.now();
+
+      requestAnimationFrame(function avancer(temps) {
+        const part = Math.max(0, Math.min(1, (temps - debut) / 1600));
+        chiffre.textContent = Math.round(depart + (fin - depart) * part);
+        if (part < 1) {
+          requestAnimationFrame(avancer);
+        }
+      });
+    }, attente);
+  }
 }

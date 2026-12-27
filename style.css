@@ -114,3 +114,37 @@ footer b { color: white; }
 .flottant { position: fixed; right: 18px; bottom: 18px; z-index: 6; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #1faf54; box-shadow: 0 10px 24px rgb(0 0 0 / 25%); }
 .flottant svg { width: 32px; height: 32px; fill: none; stroke: white; stroke-width: 1.7; stroke-linejoin: round; }
 footer { padding-bottom: 96px; }
+
+/* Animations */
+#progression { position: fixed; top: 0; left: 0; z-index: 8; width: 100%; height: 3px; background: var(--orange); transform-origin: left; transform: scaleX(0); }
+.bande { height: 6px; background: repeating-linear-gradient(90deg, var(--orange) 0 40px, var(--nuit) 40px 70px); animation: defiler 1.4s linear infinite; }
+@keyframes defiler { to { background-position: 70px 0; } }
+.hero-video { animation: flotter 7s ease-in-out infinite; }
+@keyframes flotter { 50% { transform: translateY(-10px); box-shadow: 0 44px 70px rgb(0 0 0 / 50%); } }
+.surtitre { animation: monter .8s 2.7s both; }
+h1 { animation: monter .9s 2.85s both; }
+.accroche { animation: monter .9s 3s both; }
+.hero-texte, .vu .hero-texte { animation: none; }
+.vu .surtitre { animation-delay: 0s; }
+.vu h1 { animation-delay: .15s; }
+.vu .accroche { animation-delay: .3s; }
+h2::before { transition: width .9s .3s; }
+h2.cache::before { width: 0; }
+.bouton { position: relative; overflow: hidden; }
+.bouton::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%), transparent); transform: skewX(-20deg); transition: left .6s; }
+.bouton:hover::after { left: 130%; }
+article svg { transition: transform .4s; }
+article:hover svg { transform: scale(1.18) rotate(-6deg); }
+.bleu li { transition: background .25s, transform .25s; }
+.bleu li:hover { background: var(--orange); transform: translateY(-4px); }
+.flottant { animation: appel 2.4s infinite; }
+@keyframes appel { 0% { box-shadow: 0 0 0 0 rgb(31 175 84 / 60%); } 70%, 100% { box-shadow: 0 0 0 18px rgb(31 175 84 / 0%); } }
+.haut { position: fixed; right: 26px; bottom: 92px; z-index: 6; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--nuit); color: white; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.haut.montre { opacity: 1; pointer-events: auto; }
+
+.faq { max-width: 1100px; margin: 0 auto; }
+details { margin-bottom: 12px; padding: 20px 26px; background: white; border: 1px solid #e8e5df; border-radius: 14px; }
+summary { font-weight: 800; cursor: pointer; }
+details p { margin: 12px 0 0; color: var(--doux); }
+details[open] p { animation: monter .4s both; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
